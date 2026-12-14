@@ -1,0 +1,54 @@
+-- nvim-treesitter (main branch) only installs parsers and queries.
+-- Highlighting, folds and indent are started per buffer below.
+-- Building parsers needs the `tree-sitter` CLI. Mason installs it (see plugins/lsp.lua).
+
+local ts = require("nvim-treesitter")
+ts.setup({})
+
+local ensure = {
+  -- your languages
+  "elixir", "heex", "eex", "erlang",
+  "rust", "toml",
+  "haskell",
+  "ocaml", "ocaml_interface", "menhir",
+  "unison",
+  "python",
+  "fish",
+  -- general
+  "bash", "lua", "luadoc", "vim", "vimdoc", "query", "regex", "comment",
+  "markdown", "markdown_inline", "json", "yaml", "diff",
+  "gitcommit", "git_rebase", "make", "just",
+}
+
+local function install()
+  local installed = ts.get_installed()
+  local missing = vim.tbl_filter(function(l) return not vim.list_contains(installed, l) end, ensure)
+  if #missing > 0 then ts.install(missing) end
+end
+
+if vim.fn.executable("tree-sitter") == 1 then
+  install()
+else
+  -- First run: wait for Mason to install tree-sitter-cli
+  vim.api.nvim_create_autocmd("User", {
+    pattern = "MasonToolsUpdateCompleted",
+    once = true,
+    callback = function() vim.schedule(install) end,
+  })
+end
+
+-- Languages where nvim-treesitter's (experimental) indent works better than the regex indent
+local ts_indent = { elixir = true, heex = true, rust = true, python = true, fish = true, lua = true, unison = true }
+
+vim.api.nvim_create_autocmd("FileType", {
+  group = vim.api.nvim_create_augroup("user-treesitter", { clear = true }),
+  callback = function(ev)
+    local lang = vim.treesitter.language.get_lang(ev.match)
+    if not lang or not pcall(vim.treesitter.start, ev.buf, lang) then return end
+    vim.wo[0][0].foldmethod = "expr"
+    vim.wo[0][0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
+    if ts_indent[lang] then
+      vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+    end
+  end,
+})
