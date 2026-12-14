@@ -48,6 +48,12 @@ Search syntax: `'exact` · `^start` · `end$` · `!exclude` · `a | b`
 | `<space>cc` | | Run code lens |
 | `]]` / `[[` | | Next/prev use of the word under the cursor |
 | `ctrl-k` (insert) | | Signature help |
+| `ctrl-o` / `ctrl-i` (or `Tab`) | `ctrl-o` / `ctrl-i` | Jump back / forward (after `gd`, works across files) |
+| `ctrl-^` | | Switch to the last file you were in |
+
+**Markdown** (marksman): `gd` on a link goes to its heading or file · link completion ·
+`grn` on a heading renames it and updates the links · `gO` / `gs` list headings.
+Prettier formats `.md` files on save.
 
 ## Diagnostics
 
@@ -101,6 +107,7 @@ Pops up as you type. `ctrl-y` accept · `ctrl-n/p` or arrows move · `ctrl-e` di
 | `J` / `K` (visual) | Move selected lines down / up |
 | `ia`/`aa`, `if`/`af`, `iq`, `ib` … | Extra text objects: argument, function call, quote, bracket |
 | `za` / `zR` / `zM` | Toggle fold / open all / close all |
+| `Q` (0.13+) | Add a cursor (multicursor). `zq{motion}` adds cursors at every match · `]C` next cursor · `ctrl-l` clear · `gQ` restore. Macros: use `@q` / `@@` |
 
 ## Toggles   (`<space>u…`)
 
@@ -116,6 +123,7 @@ Pops up as you type. `ctrl-y` accept · `ctrl-n/p` or arrows move · `ctrl-e` di
 | `:Mason` | Language servers and tools |
 | `:FormatToggle` / `:FormatToggle!` | Format on save off/on (everywhere / this buffer) |
 | `:checkhealth vim.lsp` (`<space>cl`) | Which language servers are attached, and why not |
+| `:restart` | Restart Neovim to load config changes. On 0.13+ your open files come back |
 | `:Tutor` | Neovim's built-in tutorial |
 
 ## Where things live
