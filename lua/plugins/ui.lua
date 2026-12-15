@@ -71,6 +71,7 @@ require("catppuccin").setup({
   },
   integrations = {
     blink_cmp = true,
+    diffview = true,
     fidget = true,
     gitsigns = true,
     mason = true,
@@ -120,6 +121,10 @@ require("gitsigns").setup({
     topdelete = { text = "‾" },
     changedelete = { text = "~" },
   },
+  -- Author, date and message at the end of the current line (like GitLens)
+  current_line_blame = true,
+  current_line_blame_opts = { delay = 500 },
+  current_line_blame_formatter = "<author>, <author_time:%R> · <summary>",
   on_attach = function(buf)
     local gs = require("gitsigns")
     local map = function(mode, lhs, rhs, desc)
@@ -141,8 +146,25 @@ require("gitsigns").setup({
     map("n", "<leader>gp", gs.preview_hunk_inline, "Preview hunk")
     map("n", "<leader>gb", function() gs.blame_line({ full = true }) end, "Blame line")
     map("n", "<leader>gd", gs.diffthis, "Diff file")
+    map("n", "<leader>ub", gs.toggle_current_line_blame, "Toggle inline blame")
   end,
 })
+
+-- Diffview: side-by-side diffs and file history. Close it with :DiffviewClose or q.
+require("diffview").setup({
+  keymaps = {
+    view = { { "n", "q", "<cmd>DiffviewClose<CR>", { desc = "Close diffview" } } },
+    file_panel = { { "n", "q", "<cmd>DiffviewClose<CR>", { desc = "Close diffview" } } },
+    file_history_panel = { { "n", "q", "<cmd>DiffviewClose<CR>", { desc = "Close diffview" } } },
+  },
+})
+vim.keymap.set("n", "<leader>gv", "<cmd>DiffviewOpen<CR>", { desc = "Diff view (working tree)" })
+vim.keymap.set("n", "<leader>gf", "<cmd>DiffviewFileHistory %<CR>", { desc = "File history" })
+vim.keymap.set("n", "<leader>gF", "<cmd>DiffviewFileHistory<CR>", { desc = "Repo history" })
+vim.keymap.set("x", "<leader>gf", ":DiffviewFileHistory<CR>", { desc = "Selection history" })
+
+-- Fugitive: :Git <anything>. Full-file blame; press Enter on a line to open its commit.
+vim.keymap.set("n", "<leader>gA", "<cmd>Git blame<CR>", { desc = "Blame file" })
 
 require("todo-comments").setup({
   signs = false,

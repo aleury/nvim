@@ -72,18 +72,28 @@ Pops up as you type. `ctrl-y` accept · `ctrl-n/p` or arrows move · `ctrl-e` di
 `ctrl-space` open manually or show docs · `ctrl-f/b` scroll docs · `Tab`/`Shift-Tab` jump through snippet fields ·
 `ctrl-k` signature. Faint "ghost text" shows what `ctrl-y` would insert.
 
-## Git   (gitsigns + snacks)
+## Git   (gitsigns, diffview, fugitive, lazygit, snacks)
+
+The author, date and message of the cursor's line show at the end of the line (like GitLens).
 
 | Neovim | Does |
 |---|---|
 | `]c` / `[c` (also `]h` / `[h`) | Next / prev changed hunk (same as Zed) |
 | `<space>gp` | Preview the hunk inline |
 | `<space>gs` / `<space>gr` | Stage / reset hunk (works on a visual selection too) |
-| `<space>gb` | Blame this line |
+| `<space>gb` | Blame this line (popup with the full commit) |
+| `<space>gA` | Blame the whole file. `Enter` on a line opens its commit, `q` closes |
+| `<space>ub` | Toggle the inline blame |
 | `<space>gd` | Diff this file |
+| `<space>gv` | Diff view of all changes, side by side. `q` closes |
+| `<space>gf` | History of this file (on a visual selection: history of those lines). `q` closes |
+| `<space>gF` | History of the repo |
+| `<space>gz` | Lazygit (`q` closes, `?` shows its keys) |
+| `<space>gZ` | Lazygit log of this file |
 | `<space>gg` | Changed files (git status) |
 | `<space>gl` | Git log |
 | `<space>gB` | Open this file on GitHub |
+| `:Git …` | Any git command (fugitive), e.g. `:Git commit`, `:Git push` |
 
 ## Windows, buffers, terminal
 

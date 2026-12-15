@@ -20,6 +20,7 @@ Mason then installs the language servers and tools listed in `lua/plugins/lsp.lu
 - Neovim 0.12+, git
 - Node.js (Mason uses it to install prettier and fish-lsp)
 - A C compiler (to build tree-sitter parsers)
+- `lazygit` (for `<space>gz`)
 - Search: `rg` and `fd`. If `bgrep` / `bfd` are installed, the picker and `:grep` use them instead.
 - Toolchains for the language servers that Mason does not install:
   - Rust: `rust-analyzer` (rustup)
@@ -51,7 +52,8 @@ current buffer.
 
 ## Plugins
 
-- **UI:** catppuccin (with Rex's colors), mini.nvim, which-key, gitsigns, todo-comments, trouble
+- **UI:** catppuccin (with Rex's colors), mini.nvim, which-key, todo-comments, trouble
+- **Git:** gitsigns (with inline blame), diffview, vim-fugitive, lazygit (through snacks)
 - **Editor:** snacks.nvim (picker, file explorer, terminal, notifications, dashboard),
   guess-indent, nvim-treesitter, treesitter-context
 - **Completion:** blink.cmp, friendly-snippets

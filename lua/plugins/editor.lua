@@ -58,6 +58,7 @@ require("snacks").setup({
     },
   },
   terminal = { enabled = true },
+  lazygit = { enabled = true },
   -- Start screen (shown when you run `nvim` with no file)
   dashboard = {
     enabled = true,
@@ -126,6 +127,8 @@ map("n", "<leader>:", function() Snacks.picker.command_history() end, { desc = "
 map("n", "<leader>gg", function() Snacks.picker.git_status() end, { desc = "Git status" })
 map("n", "<leader>gl", function() Snacks.picker.git_log() end, { desc = "Git log" })
 map("n", "<leader>gB", function() Snacks.gitbrowse() end, { desc = "Open in browser" })
+map("n", "<leader>gz", function() Snacks.lazygit() end, { desc = "Lazygit" })
+map("n", "<leader>gZ", function() Snacks.lazygit.log_file() end, { desc = "Lazygit file log" })
 
 -- File tree on the left (like Zed's project panel)
 map("n", "<leader>e", function() Snacks.explorer() end, { desc = "File explorer" })

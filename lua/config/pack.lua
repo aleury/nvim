@@ -22,6 +22,8 @@ vim.pack.add({
   gh("folke/which-key.nvim"),
   gh("folke/snacks.nvim"),
   gh("lewis6991/gitsigns.nvim"),
+  gh("sindrets/diffview.nvim"),
+  gh("tpope/vim-fugitive"),
   gh("folke/todo-comments.nvim"),
   gh("folke/trouble.nvim"),
 
