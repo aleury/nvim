@@ -27,6 +27,7 @@ Mason then installs the language servers and tools listed in `lua/plugins/lsp.lu
   - OCaml: `ocamllsp` and `ocamlformat` (opam)
   - Python: `ruff`
   - Unison: `ucm` (start it in the project first; Neovim connects to it)
+  - Scala: `metals` (Coursier: `cs install metals`), plus a JDK
 
 ## Languages
 
@@ -38,6 +39,7 @@ Mason then installs the language servers and tools listed in `lua/plugins/lsp.lu
 | OCaml | ocamllsp | ocamlformat |
 | Python | ty + ruff | ruff (imports, fixes, format) |
 | Unison | ucm | ucm |
+| Scala | metals | metals (scalafmt) |
 | Fish | fish-lsp | fish_indent |
 | Lua | lua_ls (+ lazydev) | stylua |
 | Markdown | marksman | prettier |

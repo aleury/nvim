@@ -8,6 +8,7 @@ require("conform").setup({
     eelixir = { "mix" },
     heex = { "mix" },
     rust = { "rustfmt" },
+    -- Scala: Metals does it (scalafmt, using the project's .scalafmt.conf)
     -- Haskell: hls does it (ormolu/fourmolu, depending on your project's hls config)
     ocaml = { "ocamlformat" },
     ocaml_interface = { "ocamlformat" },

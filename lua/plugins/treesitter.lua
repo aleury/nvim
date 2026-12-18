@@ -12,6 +12,7 @@ local ensure = {
   "haskell",
   "ocaml", "ocaml_interface", "menhir",
   "unison",
+  "scala",
   "python",
   "fish",
   -- general
@@ -36,6 +37,9 @@ else
     callback = function() vim.schedule(install) end,
   })
 end
+
+-- build.sbt files are Scala
+vim.treesitter.language.register("scala", "sbt")
 
 -- Languages where nvim-treesitter's (experimental) indent works better than the regex indent
 local ts_indent = { elixir = true, heex = true, rust = true, python = true, fish = true, lua = true, unison = true }
