@@ -9,6 +9,7 @@ require("conform").setup({
     heex = { "mix" },
     rust = { "rustfmt" },
     -- Scala: Metals does it (scalafmt, using the project's .scalafmt.conf)
+    -- Blood: no formatter yet (`blood lint --fix` applies lint fixes)
     -- Haskell: hls does it (ormolu/fourmolu, depending on your project's hls config)
     ocaml = { "ocamlformat" },
     ocaml_interface = { "ocamlformat" },

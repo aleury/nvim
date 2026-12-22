@@ -28,6 +28,7 @@ Mason then installs the language servers and tools listed in `lua/plugins/lsp.lu
   - Python: `ruff`
   - Unison: `ucm` (start it in the project first; Neovim connects to it)
   - Scala: `metals` (Coursier: `cs install metals`), plus a JDK
+  - Blood: `blood` ([installer](https://github.com/anomalyco/blood#get-started), `~/.blood/bin` on `PATH`)
 
 ## Languages
 
@@ -40,6 +41,7 @@ Mason then installs the language servers and tools listed in `lua/plugins/lsp.lu
 | Python | ty + ruff | ruff (imports, fixes, format) |
 | Unison | ucm | ucm |
 | Scala | metals | metals (scalafmt) |
+| Blood | blood lsp | none yet |
 | Fish | fish-lsp | fish_indent |
 | Lua | lua_ls (+ lazydev) | stylua |
 | Markdown | marksman | prettier |

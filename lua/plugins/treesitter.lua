@@ -2,6 +2,25 @@
 -- Highlighting, folds and indent are started per buffer below.
 -- Building parsers needs the `tree-sitter` CLI. Mason installs it (see plugins/lsp.lua).
 
+-- Parsers nvim-treesitter doesn't ship. It rebuilds its parser list on every TSUpdate
+-- (including during setup), so they are re-added from this autocmd.
+vim.api.nvim_create_autocmd("User", {
+  group = vim.api.nvim_create_augroup("user-treesitter-parsers", { clear = true }),
+  pattern = "TSUpdate",
+  callback = function()
+    -- Blood: the generated-parser mirror of editors/tree-sitter/ in anomalyco/blood.
+    -- Bump the revision to pick up grammar changes, then :TSUpdate blood.
+    require("nvim-treesitter.parsers").blood = {
+      install_info = {
+        url = "https://github.com/anomalyco/tree-sitter-blood",
+        revision = "53868306130cb4039580b2d12bf9d57684f93ab8",
+        queries = "queries",
+      },
+      tier = 3,
+    }
+  end,
+})
+
 local ts = require("nvim-treesitter")
 ts.setup({})
 
@@ -13,6 +32,7 @@ local ensure = {
   "ocaml", "ocaml_interface", "menhir",
   "unison",
   "scala",
+  "blood",
   "python",
   "fish",
   -- general

@@ -6,7 +6,7 @@
 --   Mason (this file): expert, ty, fish-lsp, lua-language-server, stylua, tree-sitter, marksman, prettier
 --   Your toolchains:   rust-analyzer (rustup), haskell-language-server-wrapper (ghcup), ocamllsp (opam),
 --                      ruff (~/.local/bin), ucm (Homebrew; LSP runs while `ucm` is open),
---                      metals (Coursier: `cs install metals`)
+--                      metals (Coursier: `cs install metals`), blood (Blood installer, ~/.blood/bin)
 
 require("mason").setup({
   -- Append, so your own toolchain binaries (rustup, ghcup, opam) take priority
@@ -41,6 +41,7 @@ vim.lsp.enable({
   "ocamllsp", -- OCaml
   "unison", -- Unison (connects to a running ucm)
   "metals", -- Scala
+  "blood", -- Blood (config in after/lsp/blood.lua)
   "ty", -- Python types
   "ruff", -- Python lint/format
   "fish_lsp", -- Fish

@@ -34,6 +34,12 @@ au("FileType", {
   end,
 })
 
+au("FileType", {
+  desc = "Blood uses // line comments (gc)",
+  pattern = "blood",
+  callback = function(ev) vim.bo[ev.buf].commentstring = "// %s" end,
+})
+
 -- Language-specific indentation
 au("FileType", {
   pattern = { "elixir", "eelixir", "heex", "haskell", "ocaml", "ocaml_interface", "unison", "lua" },

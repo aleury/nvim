@@ -47,6 +47,11 @@ vim.schedule(function()
   o.clipboard = "unnamedplus"
 end)
 
+-- Filetypes Neovim doesn't detect on its own
+vim.filetype.add({
+  extension = { blood = "blood" },
+})
+
 -- Diagnostics: inline, like Zed
 vim.diagnostic.config({
   severity_sort = true,
