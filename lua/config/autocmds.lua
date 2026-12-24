@@ -40,6 +40,15 @@ au("FileType", {
   callback = function(ev) vim.bo[ev.buf].commentstring = "// %s" end,
 })
 
+au("FileType", {
+  desc = "Wrap long lines in Markdown, breaking between words",
+  pattern = "markdown",
+  callback = function()
+    vim.opt_local.wrap = true
+    vim.opt_local.linebreak = true
+  end,
+})
+
 -- Language-specific indentation
 au("FileType", {
   pattern = { "elixir", "eelixir", "heex", "haskell", "ocaml", "ocaml_interface", "unison", "lua" },
