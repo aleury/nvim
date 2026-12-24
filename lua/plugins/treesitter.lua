@@ -62,7 +62,7 @@ end
 vim.treesitter.language.register("scala", "sbt")
 
 -- Languages where nvim-treesitter's (experimental) indent works better than the regex indent
-local ts_indent = { elixir = true, heex = true, rust = true, python = true, fish = true, lua = true, unison = true }
+local ts_indent = { elixir = true, heex = true, rust = true, python = true, fish = true, lua = true, unison = true, blood = true }
 
 vim.api.nvim_create_autocmd("FileType", {
   group = vim.api.nvim_create_augroup("user-treesitter", { clear = true }),
